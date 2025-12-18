@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقر الأساطير | WhatsApp Style</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="notification-sound" src="https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3"></audio>
+
+    <div class="app-container">
+        <aside class="side-bar">
+            <header class="side-header">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=075e54&color=fff" class="avatar">
+                    <span>مقر الأساطير</span>
+                </div>
+            </header>
+
+            <div class="search-box">
+                <input type="text" id="friend-search" placeholder="إضافة صديق بالاسم...">
+                <button id="add-friend-btn">+</button>
+            </div>
+
+            <div class="side-content">
+                <div class="section-title">⭐ أصدقائي المفضلون</div>
+                <ul id="my-friends-list" class="list-style"></ul>
+
+                <div class="section-title">🟢 المتصلون الآن</div>
+                <ul id="online-users" class="list-style"></ul>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="chat-info">
+                    <img src="https://ui-avatars.com/api/?name=Group&background=25d366&color=fff" class="avatar">
+                    <div class="chat-details">
+                        <span class="group-name">جروب الشلة العام</span>
+                        <span id="typing-status">متصل الآن...</span>
+                    </div>
+                </div>
+                <button id="theme-btn">🌙</button>
+            </header>
+
+            <div id="message-list" class="whatsapp-bg"></div>
+
+            <footer class="chat-footer">
+                <div id="emoji-picker" style="display: none;" class="emoji-box">
+                    <span onclick="insertEmoji('😊')">😊</span><span onclick="insertEmoji('😂')">😂</span>
+                    <span onclick="insertEmoji('🔥')">🔥</span><span onclick="insertEmoji('❤️')">❤️</span>
+                    <span onclick="insertEmoji('👍')">👍</span><span onclick="insertEmoji('🎮')">🎮</span>
+                </div>
+
+                <button id="emoji-btn">😀</button>
+                <input type="text" id="user-name" placeholder="اسمك" class="name-input">
+                <input type="text" id="msg-text" placeholder="اكتب رسالة..." class="message-input">
+                <button id="send-btn">▶</button>
+            </footer>
+
+            <button id="delete-all-btn" class="admin-del">🗑️ مسح المحادثة</button>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
+<div id="login-screen" class="login-overlay">
+    <div class="login-card">
+        <h3>التحقق من رقم الهاتف 📱</h3>
+        <input type="tel" id="phone-number" placeholder="+201234567890">
+        <div id="recaptcha-container"></div> <button id="send-otp">إرسال كود التحقق</button>
+
+        <div id="otp-area" style="display:none;">
+            <input type="text" id="otp-code" placeholder="أدخل الكود المكون من 6 أرقام">
+            <button id="verify-otp">تأكيد ودخول</button>
+        </div>
+    </div>
+</div>
+
+<span id="display-phone" style="font-size: 12px; color: #075e54; font-weight: bold;"></span>

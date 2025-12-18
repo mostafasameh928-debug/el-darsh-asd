@@ -1,0 +1,269 @@
+:root {
+    --wa-bg: #e5ddd5;
+    --wa-header: #ededed;
+    --wa-green: #25d366;
+    --wa-my-msg: #dcf8c6;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #dadbd3;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+.side-bar {
+    width: 350px;
+    background: white;
+    border-left: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-header {
+    background: #ededed;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.search-box {
+    padding: 10px;
+    background: #f6f6f6;
+    display: flex;
+    gap: 5px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.search-box button {
+    background: var(--wa-green);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.side-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.section-title {
+    background: #f0f2f5;
+    padding: 10px;
+    font-size: 13px;
+    color: #075e54;
+    font-weight: bold;
+}
+
+.list-style {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-style li {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--wa-bg);
+    position: relative;
+}
+
+.chat-header {
+    background: #ededed;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.whatsapp-bg {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+}
+
+.msg-bubble {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    background: white;
+    align-self: flex-start;
+}
+
+.my-msg {
+    align-self: flex-end;
+    background: var(--wa-my-msg);
+}
+
+.msg-name {
+    font-size: 11px;
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.chat-footer {
+    background: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-footer input {
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.name-input {
+    width: 80px;
+}
+
+.message-input {
+    flex: 1;
+}
+
+#send-btn {
+    background: #075e54;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.emoji-box {
+    position: absolute;
+    bottom: 70px;
+    left: 20px;
+    background: white;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.emoji-box span {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.admin-del {
+    display: none;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.dark-mode {
+    --wa-bg: #0b141a;
+    --wa-header: #202c33;
+    --wa-my-msg: #005c4b;
+    color: white;
+}
+
+.dark-mode .side-bar,
+.dark-mode .side-header,
+.dark-mode .chat-header,
+.dark-mode .chat-footer {
+    background: #111b21;
+    color: white;
+    border-color: #222;
+}
+
+.dark-mode .msg-bubble {
+    background: #202c33;
+    color: white;
+}
+
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+}
+
+.login-card input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.login-card button {
+    width: 100%;
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
